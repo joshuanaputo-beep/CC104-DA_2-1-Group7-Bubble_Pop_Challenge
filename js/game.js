@@ -43,6 +43,22 @@ $(function () {
   const $area = $("#game-area");
   const $body = $("body");
 
+  // SOUND EFFECTS
+  const popSound = new Audio("./assets/Bubble-Popping.mp3");
+  const wrongSound = new Audio("./assets/WrongBubble-Sounds.mp3");
+
+  popSound.preload = "auto";
+  wrongSound.preload = "auto";
+
+  function playSound(sound) {
+      sound.pause();
+      sound.currentTime = 0;
+
+      sound.play().catch(function(error) {
+          console.log("Sound error:", error);
+      });
+  }
+
   // ---------- Helpers ----------
   function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -165,6 +181,14 @@ $(function () {
     if (!running) return;
     const b = findBubbleById(id);
     if (b === null) return;
+
+    // PLAY SOUND EFFECT
+    if (b.type === TYPES.BOMB) {
+        playSound(wrongSound);
+    } else {
+        playSound(popSound);
+    }
+
   bubbles = bubbles.filter(function (item) { return item.id !== id; });
 
     const now = Date.now();
