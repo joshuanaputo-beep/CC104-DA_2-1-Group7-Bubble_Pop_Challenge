@@ -160,6 +160,9 @@ $(function () {
     bubbles = bubbles.filter(function (b) { return b.size < MAX_SIZE; });
 
     if (burst.length > 0) {
+
+        playSound(wrongSound);
+        
       burst.forEach(function (b) {
         if (b.type !== TYPES.BOMB) { // Bombs shrinking/bursting doesn't hurt lives
           lives = Math.max(0, lives - 1);
