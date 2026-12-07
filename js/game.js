@@ -247,6 +247,10 @@ $(function () {
     $body.removeClass("theme-lvl-1 theme-lvl-2 theme-lvl-3 theme-lvl-4 theme-lvl-5")
      .addClass("theme-lvl-1");
 
+    $("#overlay").addClass("hidden").hide();
+
+    spawnBubble();
+
     spawnBubble();
     tickTimer = setInterval(tick, TICK_MS);
     spawnTimer = setInterval(spawnBubble, LEVELS[0].spawnMs);
@@ -285,7 +289,7 @@ $(function () {
     $("#overlay-text").text("Pop bubbles before they burst! Watch for Golden (Extra Life), Freeze (Slow Motion), Bomb (Hazard), and Chain Reaction bubbles.");
     $("#btn-start").text("Start Game");
     $("#bubble-instructions").show();
-    $("#overlay").removeClass("hidden");
+    $("#overlay").removeClass("hidden").show();
     render();
   }
 
