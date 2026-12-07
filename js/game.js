@@ -17,8 +17,9 @@ $(function () {
     { level: 1, minScore: 0, theme: "theme-lvl-1", growth: 0.8, spawnMs: 1100 },
     { level: 2, minScore: 150, theme: "theme-lvl-2", growth: 1.0, spawnMs: 950 },
     { level: 3, minScore: 400, theme: "theme-lvl-3", growth: 1.2, spawnMs: 800 },
-    { level: 4, minScore: 800, theme: "theme-lvl-4", growth: 1.4, spawnMs: 650 }
-  ];
+    { level: 4, minScore: 800, theme: "theme-lvl-4", growth: 1.4, spawnMs: 650 },
+    { level: 5, minScore: 1300, theme: "theme-lvl-5", growth: 1.6, spawnMs: 500 }
+];
 
   // Special bubble types configuration
   const TYPES = {
@@ -117,9 +118,8 @@ $(function () {
 
     if (targetLvl.level !== currentLevel) {
       currentLevel = targetLvl.level;
-      $body.removeClass("theme-lvl-1 theme-lvl-2 theme-lvl-3 theme-lvl-4")
-           .addClass(targetLvl.theme);
-
+      $body.removeClass("theme-lvl-1 theme-lvl-2 theme-lvl-3 theme-lvl-4 theme-lvl-5")
+     .addClass(targetLvl.theme);
       // Adjust spawn timer interval
       clearInterval(spawnTimer);
       spawnTimer = setInterval(spawnBubble, targetLvl.spawnMs);
@@ -244,8 +244,8 @@ $(function () {
     comboCount = 0; currentLevel = 1; freezeTimerMs = 0;
     running = true;
 
-    $body.removeClass("theme-lvl-2 theme-lvl-3 theme-lvl-4").addClass("theme-lvl-1");
-    $("#overlay").addClass("hidden");
+    $body.removeClass("theme-lvl-1 theme-lvl-2 theme-lvl-3 theme-lvl-4 theme-lvl-5")
+     .addClass("theme-lvl-1");
 
     spawnBubble();
     tickTimer = setInterval(tick, TICK_MS);
@@ -280,7 +280,7 @@ $(function () {
     bubbles = []; nextId = 1; score = 0; popped = 0; lives = MAX_LIVES;
     comboCount = 0; currentLevel = 1; freezeTimerMs = 0;
 
-    $body.removeClass("theme-lvl-2 theme-lvl-3 theme-lvl-4").addClass("theme-lvl-1");
+   
     $("#overlay-title").text("Ready for the Challenge?");
     $("#overlay-text").text("Pop bubbles before they burst! Watch for Golden (Extra Life), Freeze (Slow Motion), Bomb (Hazard), and Chain Reaction bubbles.");
     $("#btn-start").text("Start Game");
